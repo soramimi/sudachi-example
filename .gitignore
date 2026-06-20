@@ -2,3 +2,6 @@
 *.zst
 sudachi.rs/
 sudachi-dic*
+build/
+*.user
+_bin/

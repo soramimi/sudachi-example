@@ -10,7 +10,12 @@ int main(int argc, char **argv)
 	(void)argc;
 	(void)argv;
 
-	SudachiTokenizer *tokenizer = sudachi_tokenizer_new("sudachi.dic");
+#ifdef _WIN32
+	char const *dicpath = "Z:\\sudachi-dictionary\\system_small.dic";
+#else
+	char const *dicpath = "sudachi.dic";
+#endif
+	SudachiTokenizer *tokenizer = sudachi_tokenizer_new(dicpath);
 	if (tokenizer == nullptr) {
 		const char *error = sudachi_last_error();
 		std::cerr << "failed to create Sudachi tokenizer: "
@@ -18,9 +23,7 @@ int main(int argc, char **argv)
 		return EXIT_FAILURE;
 	}
 
-	std::string input(
-		std::istreambuf_iterator<char>(std::cin),
-		std::istreambuf_iterator<char>());
+	std::string input{std::istreambuf_iterator<char>(std::cin), std::istreambuf_iterator<char>()};
 	while (!input.empty() && (input.back() == '\n' || input.back() == '\r')) {
 		input.pop_back();
 	}

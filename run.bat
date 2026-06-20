@@ -1,0 +1,1 @@
+echo 吾輩は猫である| _bin\cpp.exe
