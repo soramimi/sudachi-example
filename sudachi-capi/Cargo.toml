@@ -1,0 +1,13 @@
+[package]
+name = "sudachi-capi"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.74.1"
+license = "Apache-2.0"
+
+[dependencies]
+sudachi = { path = "../sudachi.rs/sudachi" }
+
+[lib]
+name = "sudachi_capi"
+crate-type = ["cdylib", "staticlib"]
